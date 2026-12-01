@@ -89,28 +89,45 @@ Other common commands:
 
 `emulator.sh` occupies the current terminal, so **open another terminal** for the `adb` commands that follow.
 
-### 2. Push the Fonts and the App Package
+### 2. Place the Fonts and the App Package
 
-This section uses the sample app package `com.application.lyra.demo.debug.1.0.0.rpk` as the example (replace it with your own app's rpk file name; the package name must match the `package` field in `manifest.json`). An `rpk` is a quick app installation package. It is essentially a zip file, so you can extract it and push it to the device to run.
+This section uses the sample app package `com.application.lyra.demo.debug.1.0.0.rpk` as the example (replace it with your own app's rpk file name; the package name must match the `package` field in `manifest.json`). An `rpk` is a quick app installation package. It is essentially a zip file; extract it to `/data/app/<package name>/` on the device to run it.
 
 > Attachment downloads: [Sample RPK app package](../../../zh-cn/app_dev/quickapp/attachment/com.application.lyra.demo.debug.1.0.0.rpk) | [Font package font.zip](../../../zh-cn/app_dev/quickapp/attachment/font.zip)
 
-Run the following commands in **another terminal on the host** (not at the emulator's `goldfish-armv8a-ap>` prompt, and not at `vela>`), because `emulator.sh` from Step 1 already occupies the first terminal. Make sure **the current terminal is at the root of the openvela project**; step 0 below switches to the attachment directory:
+**Always place the app package in the board-level data directory**, so that packing writes it into `/data` together with the firmware. The board-level data directory is `vendor/allwinnertech/lichee/board/<chip>/<board>/data/usrdata/`. For the R528 MIBOX-X1:
 
 ```bash
-# 0. Switch to the directory with font.zip and the .rpk (shipped with the repository; run from the openvela project root)
+# Run from the openvela project root
+BOARD_DATA=vendor/allwinnertech/lichee/board/r528s3/mibox-x1_nand/data/usrdata
+
+# 1. Extract the rpk into app/<package name>/ under the board-level directory (the directory name must be the full package name)
+mkdir -p $BOARD_DATA/app/com.application.lyra.demo
+unzip -o docs/zh-cn/app_dev/quickapp/attachment/com.application.lyra.demo.debug.1.0.0.rpk \
+  -d $BOARD_DATA/app/com.application.lyra.demo
+
+# 2. Fonts: skip this if the board-level directory already has font/; otherwise extract font.zip there
+#    (don't add -d font: font.zip already contains a font/ directory; an extra level makes Chinese text render as boxes □)
+ls $BOARD_DATA/font || (cd $BOARD_DATA && unzip /path/to/font.zip)
+
+# 3. Pack the firmware again
+cd vendor/allwinnertech/lichee
+pack
+```
+
+> Notes:
+>
+> - Don't put it under `board/common/data/UDISK/`. When the board-level `data/usrdata` directory exists, the pack script uses only that directory, and `common/data/UDISK` doesn't go into the image.
+> - The pack log shows `Object …/usrdata/app/<package name> is a directory` when the app has been packed into the `usrdata` partition.
+> - Reflashing overwrites `/data`, so run `set_llm` once more after flashing.
+
+When debugging on the goldfish emulator there is no board-level directory; push to the same path with adb instead (in another terminal on the host):
+
+```bash
 cd docs/zh-cn/app_dev/quickapp/attachment
-
-# 1. Extract the font package (don't add -d font: font.zip already contains a font/ directory; an extra level nests it twice, so the font path ends up wrong and Chinese text renders as boxes □)
 unzip font.zip
-
-# 2. Push the fonts
 adb push ./font /data/
-
-# 3. Extract the rpk (an rpk is essentially a zip file)
 unzip com.application.lyra.demo.debug.1.0.0.rpk -d com.application.lyra.demo
-
-# 4. Push the app (the target path must include the full package name)
 adb push com.application.lyra.demo /data/app/com.application.lyra.demo
 ```
 
@@ -118,19 +135,63 @@ adb push com.application.lyra.demo /data/app/com.application.lyra.demo
 
 The goldfish emulator gets a network connection automatically through a virtual Ethernet interface (eth0). **No manual configuration is needed, so you can skip this step.** `ai_agent` runs `ifup eth0` automatically when it starts.
 
-The WiFi commands below are entered in the emulator's NSH terminal (the `goldfish-armv8a-ap>` prompt) and only apply to real development boards with a WiFi module. In the goldfish emulator they report Failed, so just skip this step:
+On a development board with a WiFi module, connect to WiFi at the `nsh>` prompt in the following order. **Repeat this after every power-on.** Use a 2.4 GHz network:
 
 ```bash
-ifup wlan0
+# Step 1: scan nearby hotspots and make sure the target AP is visible
+wapi scan wlan0
+sleep 3
+wapi scan_results wlan0
+
+# Step 2: set the mode to Station (Managed)
 wapi mode wlan0 2
-wapi psk wlan0 <password> 3
-wapi essid wlan0 <ssid> 1
+
+# Step 3: set the password (must be done before setting the SSID!)
+wapi psk wlan0 "<password>" 3 2
+
+# Step 4: set the SSID (this starts the connection immediately)
+wapi essid wlan0 "<ssid>" 1
+
+# Step 5: wait for the authentication handshake to finish
+sleep 8
+
+# Step 6: get an IP address through DHCP
 renew wlan0
+
+# Step 7: verify
+ifconfig
+ping www.baidu.com
 ```
 
-### 4. Configure the LLM
+If `wlan0` has an IP address in `ifconfig` and `ping` resolves the domain name and gets replies, the network and DNS both work. If `ping` reports a name resolution failure, run `renew wlan0` again.
 
-Enter the following commands in the emulator's NSH terminal (the `goldfish-armv8a-ap>` prompt that appears after you start the emulator in Step 1). First start ai_agent in the foreground, then configure the LLM at the `vela>` prompt:
+> Your WiFi password is private. Mask it before sharing screenshots or logs.
+
+### 4. Set the System Time
+
+After connecting, check the system time first. The board's clock starts from 1970 at every power-on, and the built-in NTP client (`ntpcstart`) starts before WiFi connects, so it often fails to set the time:
+
+```bash
+date
+```
+
+If it doesn't show the current time, restart NTP first; if the time is still wrong, set it manually:
+
+```bash
+ntpcstop
+ntpcstart
+sleep 5
+date
+
+# If it still isn't the current time, set it manually (use today's date and time)
+date -s "Dec 01 15:00:00 2026"
+```
+
+**What happens if you skip this**: before the TLS handshake, ai_agent sees that the clock is earlier than 2024 and moves it straight to 2026. The first request's duration is then computed as several decades, so even when the LLM has replied normally you see "请求超时，LLM 响应时间过长" (request timed out).
+
+### 5. Configure the LLM
+
+Enter the following commands in the NSH terminal (the `goldfish-armv8a-ap>` prompt on the emulator, or `nsh>` on a board). First start ai_agent in the foreground, then configure the LLM at the `vela>` prompt. Commands such as `set_llm` only work at `vela>`; at `nsh>` they report `command not found`:
 
 ```bash
 ai_agent
@@ -162,16 +223,28 @@ set_tavily_key <your_tavily_key>
 
 > Register at https://tavily.com to get a Tavily key.
 
-When the configuration is done, press `Ctrl+C` to exit ai_agent and return to the `goldfish-armv8a-ap>` prompt.
+You can check the setup with `ask hello` at `vela>`; a reply after `[Agent]:` means the LLM works.
 
-### 5. Start ai_agent in the Background and Run the Quick App
+When the configuration is done, enter `quit` to exit ai_agent and return to the NSH prompt. Use `quit` rather than `Ctrl+C`: `quit` stops all services cleanly, so the next start doesn't fail with `bind() failed on port 28789` because of a leftover process.
 
-Restart ai_agent in the background, then start the quick app:
+### 6. Start ai_agent in the Background and Run the Quick App
+
+The board starts an LVGL demo automatically at boot (`lvgldemo` in the `rcS` boot script). It draws on the screen at the same time as the quick app and causes display problems, so **stop it before starting the quick app**. Then start ai_agent in the background, **with `< /dev/null`**, and start the quick app:
 
 ```bash
-ai_agent &
+# Board only: stop the LVGL demo started at boot (skip on the emulator)
+ps                  # find the PID of lvgldemo, usually 28
+kill -9 28          # replace 28 with the actual PID
+
+ai_agent < /dev/null &
+# Wait for "AI Agent ready" in the log, then press Enter once to get back to the NSH prompt
 vapp hap://app/com.application.lyra.demo
 ```
+
+- Why `< /dev/null` is needed: ai_agent has a command-line thread (`vela>`) that keeps reading standard input. With plain `ai_agent &`, that thread competes with NSH for the same serial input, so your commands get split or swallowed by `vela>`, and the board looks frozen until you reboot it. With `< /dev/null`, the command-line thread reads empty input and exits, leaving the serial port to NSH; the chat service and the quick app message channel are not affected.
+- Don't run ai_agent in the foreground and then press `Ctrl+C` to go back to NSH and start the quick app: `Ctrl+C` ends ai_agent, nobody handles the quick app's requests, and the UI waits forever.
+- `vapp` only runs at the NSH prompt; at `vela>` it reports `Unknown command`.
+- The LVGL demo starts again at every power-on, so `kill` it after each boot.
 
 ## VI. Calling `velaclaw` from a Quick App
 
@@ -221,9 +294,13 @@ console.log('AI reply:', res.reply)
 
 ## VII. FAQ
 
-- **No AI reply after the quick app starts**: make sure `ai_agent` is running in the background (`ai_agent &`) and the LLM is configured correctly with `set_llm`.
+- **No AI reply after the quick app starts; it keeps waiting**: make sure `ai_agent` is running in the background with `ai_agent < /dev/null &` and the LLM is configured correctly with `set_llm`. The log should show `[agent] Quickapp request: ...`; if it doesn't, ai_agent isn't running.
+- **The quick app UI looks wrong (overlapping, flickering or not refreshing)**: the LVGL demo started at boot is still running. Find the PID of `lvgldemo` with `ps`, run `kill -9 <PID>`, then start the quick app again.
+- **Commands get no response and the board looks frozen**: ai_agent was started with `ai_agent &` without `< /dev/null`, and its command-line thread is competing with NSH for serial input. Reboot and use `ai_agent < /dev/null &`.
+- **"请求超时，LLM 响应时间过长" (request timed out)**: usually the system time wasn't set (see Step 4 of Section V). Set the time and ask again.
+- **The log shows `net_connect ... ret=0x52`**: name resolution failed. Check that `wlan0` has an IP in `ifconfig` and that `ping www.baidu.com` resolves; run `renew wlan0` again if needed.
 - **Questions that need the network fail**: make sure the network is available and `set_tavily_key` is configured (if web search is needed).
-- **The app doesn't load**: make sure the app package was pushed to `/data/app/<package name>/` and the package name matches the `package` field in `manifest.json`.
+- **The app doesn't load**: make sure the app package was extracted to `data/usrdata/app/<package name>/` in the board-level directory and the firmware was packed and flashed again (on the emulator, `/data/app/<package name>/`), and that the directory name matches the `package` field in `manifest.json`.
 
 ## VIII. Related Repositories
 
