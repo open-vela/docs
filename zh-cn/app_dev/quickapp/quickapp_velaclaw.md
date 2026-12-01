@@ -89,28 +89,45 @@ rm -rf cmake_out/vela_goldfish-arm64-v8a-ap
 
 `emulator.sh` 会占用当前终端，请**另开一个终端**执行后续 `adb` 命令。
 
-### 2、推送字体与应用包
+### 2、放置字体与应用包
 
-本节以示例应用包 `com.application.lyra.demo.debug.1.0.0.rpk` 为例（请替换为你自己应用的 rpk 文件名，包名需与 `manifest.json` 中的 `package` 字段一致）。`rpk` 是快应用的安装包，本质为 zip 包，可解压后推送到设备运行。
+本节以示例应用包 `com.application.lyra.demo.debug.1.0.0.rpk` 为例（请替换为你自己应用的 rpk 文件名，包名需与 `manifest.json` 中的 `package` 字段一致）。`rpk` 是快应用的安装包，本质为 zip 包，解压后放到设备的 `/data/app/<包名>/` 下运行。
 
 > 附件下载：[示例 RPK 应用包](attachment/com.application.lyra.demo.debug.1.0.0.rpk) | [字体包 font.zip](attachment/font.zip)
 
-以下命令在**宿主机的另一个终端**中执行（不是模拟器的 `goldfish-armv8a-ap>`，也不是 `vela>`）——因为第 1 步的 `emulator.sh` 已占用第一个终端。请确保**当前终端在 openvela 工程根目录**，下面第 0 步会切到附件目录：
+**应用包统一放在板级数据目录**，打包时随固件一起写入 `/data`。板级数据目录的路径是 `vendor/allwinnertech/lichee/board/<芯片>/<板型>/data/usrdata/`，以 R528 MIBOX-X1 为例：
 
 ```bash
-# 0. 切换到 font.zip 与 .rpk 所在目录（已随仓库提供，从 openvela 工程根目录执行）
+# 在 openvela 工程根目录执行
+BOARD_DATA=vendor/allwinnertech/lichee/board/r528s3/mibox-x1_nand/data/usrdata
+
+# 1. 解压 rpk 到板级目录的 app/<包名>/ 下（目录名必须是完整包名）
+mkdir -p $BOARD_DATA/app/com.application.lyra.demo
+unzip -o docs/zh-cn/app_dev/quickapp/attachment/com.application.lyra.demo.debug.1.0.0.rpk \
+  -d $BOARD_DATA/app/com.application.lyra.demo
+
+# 2. 字体：板级目录已自带 font/ 时可跳过；没有时解压 font.zip 到板级目录
+#    （不要加 -d font，font.zip 内已自带 font/ 目录，多加一层会导致中文显示为方框 □）
+ls $BOARD_DATA/font || (cd $BOARD_DATA && unzip /path/to/font.zip)
+
+# 3. 重新打包固件
+cd vendor/allwinnertech/lichee
+pack
+```
+
+> 注意：
+>
+> - 不要放到 `board/common/data/UDISK/`。板级目录 `data/usrdata` 存在时，打包脚本只使用板级目录，`common/data/UDISK` 不会被打进镜像。
+> - 打包日志里能看到 `Object …/usrdata/app/<包名> is a directory`，说明应用已打进 `usrdata` 分区。
+> - 重新烧录会覆盖 `/data`，烧录后需要重新执行一次 `set_llm`。
+
+在 goldfish 模拟器上调试时没有板级目录，可以用 adb 推送到同样的路径（在宿主机另开一个终端执行）：
+
+```bash
 cd docs/zh-cn/app_dev/quickapp/attachment
-
-# 1. 解压字体包（不要加 -d font，font.zip 内已自带 font/ 目录；多加一层会导致双层嵌套，最终字体路径错位、中文渲染为方框 □）
 unzip font.zip
-
-# 2. 推送字体
 adb push ./font /data/
-
-# 3. 解压 rpk（rpk 本质是 zip 包）
 unzip com.application.lyra.demo.debug.1.0.0.rpk -d com.application.lyra.demo
-
-# 4. 推送应用（目标路径必须包含完整包名）
 adb push com.application.lyra.demo /data/app/com.application.lyra.demo
 ```
 
@@ -118,19 +135,63 @@ adb push com.application.lyra.demo /data/app/com.application.lyra.demo
 
 goldfish 模拟器通过虚拟以太网（eth0）自动获得网络连接，**无需手动配置，此步骤可跳过**。`ai_agent` 启动时会自动执行 `ifup eth0`。
 
-以下 WiFi 配置命令在模拟器的 NSH 终端（`goldfish-armv8a-ap>` 提示符）中执行，且仅适用于带 WiFi 模块的真机开发板；在 goldfish 模拟器中执行会提示 Failed，可直接跳过本步：
+开发板（带 Wi-Fi 模块）在 `nsh>` 提示符下按以下顺序连接 Wi-Fi，**每次上电都要重新执行**。请使用 2.4 GHz 网络：
 
 ```bash
-ifup wlan0
+# 第一步：扫描周围热点，确认目标 AP 可见
+wapi scan wlan0
+sleep 3
+wapi scan_results wlan0
+
+# 第二步：设置工作模式为 Station（Managed）
 wapi mode wlan0 2
-wapi psk wlan0 <password> 3
-wapi essid wlan0 <ssid> 1
+
+# 第三步：设置密码（必须在设置 SSID 之前！）
+wapi psk wlan0 "<password>" 3 2
+
+# 第四步：设置 SSID（设置后会立即触发连接）
+wapi essid wlan0 "<ssid>" 1
+
+# 第五步：等待认证握手完成
+sleep 8
+
+# 第六步：DHCP 获取 IP
 renew wlan0
+
+# 第七步：验证
+ifconfig
+ping www.baidu.com
 ```
 
-### 4、配置大模型（LLM）
+`ifconfig` 中 `wlan0` 有 IP 地址、`ping` 能解析域名并收到回复，说明网络和 DNS 都正常。如果 `ping` 提示域名解析失败，再执行一次 `renew wlan0`。
 
-以下命令在模拟器的 NSH 终端（即第 1 步启动模拟器后出现的 `goldfish-armv8a-ap>` 提示符）中输入。先以前台方式启动 ai_agent，在 `vela>` 提示符下完成大模型配置：
+> Wi-Fi 密码属于私人信息，截图或贴日志前请先遮住。
+
+### 4、校准系统时间
+
+联网后请先确认系统时间。开发板每次上电时间都从 1970 年开始，开机自带的 NTP 校时（`ntpcstart`）在 Wi-Fi 连上之前启动，常常没有校准成功：
+
+```bash
+date
+```
+
+如果显示的不是当前时间，先尝试重新 NTP 校时，仍不正确再手动设置：
+
+```bash
+ntpcstop
+ntpcstart
+sleep 5
+date
+
+# 仍不是当前时间时，手动设置（改成当天日期和时间）
+date -s "Dec 01 15:00:00 2026"
+```
+
+**不校时的后果**：ai_agent 在 TLS 握手前发现时间早于 2024 年，会把系统时钟直接改到 2026 年。第一次请求的耗时会被算成几十年，即使大模型已经正常返回，也会显示「请求超时，LLM 响应时间过长」。
+
+### 5、配置大模型（LLM）
+
+以下命令在 NSH 终端中输入（模拟器为 `goldfish-armv8a-ap>` 提示符，开发板为 `nsh>` 提示符）。先以前台方式启动 ai_agent，在 `vela>` 提示符下完成大模型配置。`set_llm` 等命令只能在 `vela>` 下输入，在 `nsh>` 下会提示 `command not found`：
 
 ```bash
 ai_agent
@@ -162,16 +223,28 @@ set_tavily_key <your_tavily_key>
 
 > Tavily Key 需自行到 https://tavily.com 注册获取。
 
-配置完成后，按 `Ctrl+C` 退出 ai_agent，回到 `goldfish-armv8a-ap>` 提示符。
+可以先在 `vela>` 下输入 `ask hello` 验证，看到 `[Agent]:` 后面有回复说明大模型可用。
 
-### 5、后台启动 ai_agent 并运行快应用
+配置完成后，输入 `quit` 退出 ai_agent，回到 NSH 提示符。请用 `quit` 而不是 `Ctrl+C`：`quit` 会正常停止各项服务，避免残留进程导致下次启动时出现 `bind() failed on port 28789`。
 
-将 ai_agent 以后台方式重新启动，然后启动快应用：
+### 6、后台启动 ai_agent 并运行快应用
+
+开发板开机后会自动启动一个 LVGL 示例程序（开机脚本 `rcS` 中的 `lvgldemo`）。它和快应用会同时绘制屏幕，导致显示异常，**启动快应用之前要先结束它**。然后将 ai_agent 以后台方式启动，**必须加 `< /dev/null`**，再启动快应用：
 
 ```bash
-ai_agent &
+# 开发板：结束开机自启的 LVGL 示例（模拟器上跳过）
+ps                  # 找到 lvgldemo 的 PID，一般是 28
+kill -9 28          # 把 28 换成实际的 PID
+
+ai_agent < /dev/null &
+# 等日志出现 "AI Agent ready" 后按一次回车，确认回到 NSH 提示符
 vapp hap://app/com.application.lyra.demo
 ```
+
+- 为什么要加 `< /dev/null`：ai_agent 内有一个命令行线程（`vela>`）一直读取标准输入。只用 `ai_agent &` 时，这个线程会和 NSH 抢同一个串口输入，你输入的命令被拆散或被 `vela>` 读走，看起来像板子卡死，只能重启。加上 `< /dev/null` 后，命令行线程读到空输入后退出，不再占用串口；对话服务和快应用的消息通道不受影响。
+- 不要用前台方式运行 ai_agent 后再按 `Ctrl+C` 回到 NSH 启动快应用：`Ctrl+C` 会结束 ai_agent，快应用发出的请求无人处理，界面会一直停在等待状态。
+- `vapp` 只能在 NSH 提示符下运行，在 `vela>` 下会提示 `Unknown command`。
+- LVGL 示例每次上电都会自动启动，所以每次开机后都要先 `kill` 一次。
 
 ## 六、在快应用中调用 velaclaw
 
@@ -221,9 +294,13 @@ console.log('AI reply:', res.reply)
 
 ## 七、常见问题
 
-- **快应用启动后无 AI 回复**：确认 `ai_agent` 已在后台运行（`ai_agent &`），且已通过 `set_llm` 正确配置大模型。
+- **快应用启动后无 AI 回复，一直在等待**：确认 `ai_agent` 已用 `ai_agent < /dev/null &` 在后台运行，且已通过 `set_llm` 正确配置大模型。日志里应能看到 `[agent] Quickapp request: ...`，没有这一行说明 ai_agent 没有运行。
+- **快应用界面显示异常（画面重叠、闪烁或不刷新）**：开机自启的 LVGL 示例还在运行。用 `ps` 找到 `lvgldemo` 的 PID，`kill -9 <PID>` 后重新启动快应用。
+- **板子输入命令没反应，像是卡死**：用了 `ai_agent &` 而没有加 `< /dev/null`，ai_agent 的命令行线程在和 NSH 抢串口输入。重启后改用 `ai_agent < /dev/null &`。
+- **提示「请求超时，LLM 响应时间过长」**：多数是系统时间没校准（见第五节第 4 步），校时后重新提问即可。
+- **日志出现 `net_connect ... ret=0x52`**：域名解析失败。检查 `ifconfig` 中 `wlan0` 是否有 IP，`ping www.baidu.com` 是否能解析，必要时重新执行 `renew wlan0`。
 - **联网类问答失败**：确认网络可用，并已配置 `set_tavily_key`（如需联网搜索）。
-- **应用无法加载**：确认应用包已推送到 `/data/app/包名/`，且包名与 `manifest.json` 中的 `package` 字段一致。
+- **应用无法加载**：确认应用包已解压到板级目录 `data/usrdata/app/包名/` 并重新打包烧录（模拟器为 `/data/app/包名/`），且目录名与 `manifest.json` 中的 `package` 字段一致。
 
 ## 八、相关仓库
 
