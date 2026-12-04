@@ -564,6 +564,7 @@ This suits users who don't want to type configuration in NSH by hand, and it als
 
 | Demo      | Description                                                              | Code location                                                                      |
 | --------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| ai-hello  | Minimal native example: LVGL UI + velaclaw, an answer in two calls | Build it step by step with the [ai_hello application guide](./ai_hello_guide.md) |
 | ai_chat   | AI chat assistant showing basic conversation and TTS                     | `packages/demos/ai_chat/`                                                          |
 | mini-memo | AI memory assistant showing proactive tasks + Router + structured output | Build it step by step with the [mini-memo application guide](./mini_memo_guide.md) |
 
