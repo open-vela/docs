@@ -564,6 +564,7 @@ sudo apt install cmake ninja-build gcc g++ python3
 
 | Demo      | 说明                                            | 代码位置                                                     |
 | --------- | ----------------------------------------------- | ------------------------------------------------------------ |
+| ai-hello  | 最小原生应用示例：LVGL 界面 + velaclaw，两步拿到 AI 回答 | 见 [ai_hello 应用介绍](./ai_hello_guide.md) 手把手构建 |
 | ai_chat   | AI 对话助手，展示基础对话和 TTS                 | `packages/demos/ai_chat/`                                    |
 | mini-memo | AI 记忆助手，展示主动任务 + Router + 结构化输出 | 见 [mini-memo 应用开发指引](./mini_memo_guide.md) 手把手构建 |
 
