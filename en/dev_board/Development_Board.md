@@ -17,7 +17,7 @@
 
 ## Hardware Newly Adapted in the openvela AI Hardware Contest
 
-> The chips and boards below were adapted by participants of the 2026 openvela AI Hardware Global Developer Contest, one board per row. "New chip" means openvela did not support the chip before the contest; "new board on a supported chip" means the chip was supported and the team got openvela running on a new board. The code lives in each team's contest repository and has not been merged into the openvela mainline. See each repository's README for build steps.
+> The chips and boards below were adapted by participants of the 2026 openvela AI Hardware Global Developer Contest, one board per row. "New chip" means openvela did not support the chip before the contest; "new board on a supported chip" means the chip was supported and the team got openvela running on a new board.
 
 <table>
   <thead>
