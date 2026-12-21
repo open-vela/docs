@@ -19,32 +19,172 @@
 
 > 下列芯片与开发板由 2026 首届 openvela AI 硬件全球开发者大赛参赛者完成适配，每行一块开发板。「新芯片」指大赛前 openvela 不支持这颗芯片；「已支持芯片上的新板」指芯片原本已支持，选手让 openvela 在一块新板子上跑了起来。代码位于各参赛队的比赛仓库，尚未合入 openvela 主线，编译方法请参见各仓库 README。
 
-| 芯片公司 | 芯片平台 | 开发板型号 | 适配范围 | 代码仓库 |
-| -------- | -------- | ---------- | -------- | -------- |
-| 瑞芯微 (Rockchip) | RK3576 | KICKPI-K7 | 新芯片。openvela 能在板上开机运行，可以单独运行，也可以和 Linux 同时运行、各占几个核；其中一份还支持了 USB 主机。 | [contest2026_062_PharosTech](https://github.com/open-vela/contest2026_062_PharosTech)<br>[contest2026_290_dairoot](https://github.com/open-vela/contest2026_290_dairoot)<br>[contest2026_423_nanshannan](https://github.com/open-vela/contest2026_423_nanshannan)<br>[contest2026_483_yuanxinshixisheng](https://github.com/open-vela/contest2026_483_yuanxinshixisheng) |
-| 瑞芯微 (Rockchip) | RK3506 | HD-RK3506-EVM | 新芯片。从零编写芯片支持代码，openvela 能在板上开机运行。 | [contest2026_309_MingchengNetworkStudio](https://github.com/open-vela/contest2026_309_MingchengNetworkStudio) |
-| 瑞芯微 (Rockchip) | RK3506 | Luckfox Lyra Zero W | 新芯片。openvela 能开机进入命令行（NSH）。 | [contest2026_274_Dogking](https://github.com/open-vela/contest2026_274_Dogking) |
-| 瑞芯微 (Rockchip) | RV1103 | Luckfox Pico Mini | 新芯片。openvela 能开机进入命令行（NSH）。 | [contest2026_274_Dogking](https://github.com/open-vela/contest2026_274_Dogking) |
-| 瑞芯微 (Rockchip) | RK3588 | RK3588 EVB7 V11 | 新芯片。openvela 既能跑在主核上，也能跑在芯片里的 Cortex-M0 小协处理器上，与 Linux 同时运行。 | [contest2026_160_xiangyonghusuoxiangdui](https://github.com/open-vela/contest2026_160_xiangyonghusuoxiangdui) |
-| 全志科技 (Allwinner) | A733 | Radxa Cubie A7Z | 新芯片。openvela 能开机进入命令行，8 个核和 4 GiB 内存都能用上。 | [contest2026_274_Dogking](https://github.com/open-vela/contest2026_274_Dogking) |
-| 博通集成 (Beken) | BK7258 | BK7258 DevKit | 新芯片。从零编写芯片和板子的支持代码，openvela 能开机，Wi-Fi 能联网。 | [contest2026_098_zhanshangxingguang](https://github.com/open-vela/contest2026_098_zhanshangxingguang)<br>[contest2026_272_tokenwujixian](https://github.com/open-vela/contest2026_272_tokenwujixian) |
-| 博通集成 (Beken) | BK7258 | 涂鸦 T5-Board | 新芯片。openvela 跑在芯片的 3 个核上，支持远程升级（OTA）。 | [contest2026_135_yongwangzhiqian](https://github.com/open-vela/contest2026_135_yongwangzhiqian) |
-| 博通集成 (Beken) | BK7258 | 涂鸦 T5AI-Core | 新芯片。最小系统板，与上一行共用同一套三核移植。 | [contest2026_135_yongwangzhiqian](https://github.com/open-vela/contest2026_135_yongwangzhiqian) |
-| 博通集成 (Beken) | BK7258 | AIDK AI Toy（AIToyBoard） | 新芯片。同一套三核移植，作为 AI 陪伴产品的主板。 | [contest2026_135_yongwangzhiqian](https://github.com/open-vela/contest2026_135_yongwangzhiqian) |
-| 博通集成 (Beken) | BK7258 | 声网 AI Device EK R1 | 新芯片。openvela 能在主核上开机，摄像头、圆形 OLED 屏和振动马达能用。 | [contest2026_264_VelaSightsuixingAIzhinengyanjing](https://github.com/open-vela/contest2026_264_VelaSightsuixingAIzhinengyanjing) |
-| 乐鑫科技 (Espressif) | ESP32-P4 | ESP32-P4-Function-EV-Board | 新芯片（大赛前 openvela 没有 ESP32-P4 代码）。openvela 能在板上开机运行；各仓库支持的外设（屏幕、摄像头、触摸、音频、以太网）不尽相同。 | [contest2026_031_niudanxianqianchong](https://github.com/open-vela/contest2026_031_niudanxianqianchong)<br>[contest2026_261_PYxuexibiji](https://github.com/open-vela/contest2026_261_PYxuexibiji)<br>[contest2026_284_zhuanqianmaibanzi](https://github.com/open-vela/contest2026_284_zhuanqianmaibanzi)<br>[contest2026_330_neiheyoumuzhe](https://github.com/open-vela/contest2026_330_neiheyoumuzhe)<br>[contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi](https://github.com/open-vela/contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi)<br>[contest2026_359_dengfengzaojidecuipidaxuesheng](https://github.com/open-vela/contest2026_359_dengfengzaojidecuipidaxuesheng)<br>[contest2026_430_zuoyeyushufengzhou](https://github.com/open-vela/contest2026_430_zuoyeyushufengzhou) |
-| 乐鑫科技 (Espressif) | ESP32-P4 | ESP32-P4X-C5-Function-EV-Board | 新芯片。openvela 能在板上开机运行，移植了 MCUboot 引导程序，并修复了芯片和板级代码中的问题。 | [contest2026_342_ezdezhandui](https://github.com/open-vela/contest2026_342_ezdezhandui) |
-| 乐鑫科技 (Espressif) | ESP32-P4 | Metalio Claw4 | 新芯片。完成板子支持，屏幕、触摸、电量计、GPS、音频、摄像头能用。 | [contest2026_241_HiOS](https://github.com/open-vela/contest2026_241_HiOS) |
-| 乐鑫科技 (Espressif) | ESP32-S31 | ESP32-S31 Function-CoreBoard-1 | 新芯片，openvela 首次支持 ESP32-S31。基于厂商 HAL 编写芯片支持代码和外设驱动。 | [contest2026_497_nitelabu](https://github.com/open-vela/contest2026_497_nitelabu) |
-| 乐鑫科技 (Espressif) | ESP32-S31 | ESP32-S31 Korvo-1 | 新芯片。同一套 ESP32-S31 移植适配的第二块板。 | [contest2026_497_nitelabu](https://github.com/open-vela/contest2026_497_nitelabu) |
-| 意法半导体 (STMicroelectronics) | STM32N647 | 正点原子 ATK-DNN647 | 新芯片。从零编写芯片支持代码，还自己写了芯片里 AI 加速单元（NPU）的驱动。 | [contest2026_294_shiqian](https://github.com/open-vela/contest2026_294_shiqian) |
-| 晶晨半导体 (Amlogic) | A311Y2 | LogicPi A1 | 新芯片。openvela 能开机进入串口命令行，I2C、GPIO 和屏幕显示能用。 | [contest2026_349_FedoraVForce](https://github.com/open-vela/contest2026_349_FedoraVForce) |
-| 龙芯中科 (Loongson) | 2K0300 | 2K0300 蜂鸟板 | 新芯片，openvela 首次支持龙芯自主指令集 LoongArch。能开机，串口和以太网能用。 | [contest2026_479_longxindui](https://github.com/open-vela/contest2026_479_longxindui) |
-| 匠芯创 (ArtInChip) | D13x | 衡山派 D133EBS | 新芯片（大赛前 openvela 没有 D13x 代码）。从零编写芯片支持代码，以太网和 LVDS 屏能用，图形应用能跑。 | [contest2026_011_ladelamuStudio](https://github.com/open-vela/contest2026_011_ladelamuStudio) |
-| 匠芯创 (ArtInChip) | D13x | D133CBS Demo88 | 新芯片。导入厂商的芯片代码，并新增这块板的支持。 | [contest2026_052_xinfanzhichuang](https://github.com/open-vela/contest2026_052_xinfanzhichuang) |
-| 兆易创新 (GigaDevice) | GD32F407 | GD32F470V-START（板载芯片实为 GD32F407VKT6） | 新芯片型号。补齐 GD32F407 的芯片定义、时钟和 Flash 设置。 | [contest2026_443_fengxieke](https://github.com/open-vela/contest2026_443_fengxieke) |
-| 进迭时空 (SpacemiT) | K1 (RCPU) | MUSE Pi Pro | 新芯片，只做了实时小核。openvela 跑在 RCPU 小核上，大核仍运行 Linux。 | [contest2026_360_duiduidui](https://github.com/open-vela/contest2026_360_duiduidui) |
-| 思澈科技 (SiFli) | SF32LB52 | 自研骑行码表 Helm One | 已支持芯片上的新板。户外也看得清的屏幕、GNSS 定位、运动和气压传感器、SD 卡能用。 | [contest2026_048_dijiugexiaxianyue](https://github.com/open-vela/contest2026_048_dijiugexiaxianyue) |
-| 乐鑫科技 (Espressif) | ESP32-S3 | 微雪 ESP32-S3-Touch-LCD-3.5-C | 已支持芯片上的新板。触摸屏、摄像头和实时时钟能用。 | [contest2026_043_CircuitForge](https://github.com/open-vela/contest2026_043_CircuitForge) |
-| 乐鑫科技 (Espressif) | ESP32-S3 | ESP32-S3 Touch AMOLED 圆屏板 | 已支持芯片上的新板。圆形 AMOLED 屏、触摸、电源管理、运动传感器和音频能用。 | [contest2026_034_ISoftStoneSmartFashionPI](https://github.com/open-vela/contest2026_034_ISoftStoneSmartFashionPI) |
-| 兆易创新 (GigaDevice) | GD32F470 | 自研 GD32F470ZE 板 | 已支持芯片上的新板。串口、SPI、LCD、摄像头（OV2640）和文件系统能用。 | [contest2026_459_aimizhineng](https://github.com/open-vela/contest2026_459_aimizhineng) |
+<table>
+  <thead>
+    <tr>
+      <th>芯片公司</th>
+      <th>芯片平台</th>
+      <th>开发板型号</th>
+      <th>适配范围</th>
+      <th>代码仓库</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="5">瑞芯微 (Rockchip)</td>
+      <td>RK3576</td>
+      <td>KICKPI-K7</td>
+      <td>新芯片。openvela 能在板上开机运行，可以单独运行，也可以和 Linux 同时运行、各占几个核；其中一份还支持了 USB 主机。</td>
+      <td><a href="https://github.com/open-vela/contest2026_062_PharosTech">contest2026_062_PharosTech</a><br><a href="https://github.com/open-vela/contest2026_290_dairoot">contest2026_290_dairoot</a><br><a href="https://github.com/open-vela/contest2026_423_nanshannan">contest2026_423_nanshannan</a><br><a href="https://github.com/open-vela/contest2026_483_yuanxinshixisheng">contest2026_483_yuanxinshixisheng</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">RK3506</td>
+      <td>HD-RK3506-EVM</td>
+      <td>新芯片。从零编写芯片支持代码，openvela 能在板上开机运行。</td>
+      <td><a href="https://github.com/open-vela/contest2026_309_MingchengNetworkStudio">contest2026_309_MingchengNetworkStudio</a></td>
+    </tr>
+    <tr>
+      <td>Luckfox Lyra Zero W</td>
+      <td>新芯片。openvela 能开机进入命令行（NSH）。</td>
+      <td><a href="https://github.com/open-vela/contest2026_274_Dogking">contest2026_274_Dogking</a></td>
+    </tr>
+    <tr>
+      <td>RV1103</td>
+      <td>Luckfox Pico Mini</td>
+      <td>新芯片。openvela 能开机进入命令行（NSH）。</td>
+      <td><a href="https://github.com/open-vela/contest2026_274_Dogking">contest2026_274_Dogking</a></td>
+    </tr>
+    <tr>
+      <td>RK3588</td>
+      <td>RK3588 EVB7 V11</td>
+      <td>新芯片。openvela 既能跑在主核上，也能跑在芯片里的 Cortex-M0 小协处理器上，与 Linux 同时运行。</td>
+      <td><a href="https://github.com/open-vela/contest2026_160_xiangyonghusuoxiangdui">contest2026_160_xiangyonghusuoxiangdui</a></td>
+    </tr>
+    <tr>
+      <td>全志科技 (Allwinner)</td>
+      <td>A733</td>
+      <td>Radxa Cubie A7Z</td>
+      <td>新芯片。openvela 能开机进入命令行，8 个核和 4 GiB 内存都能用上。</td>
+      <td><a href="https://github.com/open-vela/contest2026_274_Dogking">contest2026_274_Dogking</a></td>
+    </tr>
+    <tr>
+      <td rowspan="4">博通集成 (Beken)</td>
+      <td rowspan="4">BK7258</td>
+      <td>BK7258 DevKit</td>
+      <td>新芯片。从零编写芯片和板子的支持代码，openvela 能开机，Wi-Fi 能联网。</td>
+      <td><a href="https://github.com/open-vela/contest2026_098_zhanshangxingguang">contest2026_098_zhanshangxingguang</a><br><a href="https://github.com/open-vela/contest2026_272_tokenwujixian">contest2026_272_tokenwujixian</a></td>
+    </tr>
+    <tr>
+      <td>涂鸦 T5-Board</td>
+      <td rowspan="2">新芯片。openvela 跑在芯片的 3 个核上，支持远程升级（OTA）；同一套移植用在三块板上。</td>
+      <td rowspan="2"><a href="https://github.com/open-vela/contest2026_135_yongwangzhiqian">contest2026_135_yongwangzhiqian</a></td>
+    </tr>
+    <tr>
+      <td>涂鸦 T5AI-Core</td>
+    </tr>
+    <tr>
+      <td>AIDK AI 玩具开发板（声网对话式 AI 开发套件 R1）</td>
+      <td>新芯片。两份移植：上面那套三核移植，用作 AI 陪伴产品的主板；另一份让 openvela 在主核上开机，摄像头、双圆屏和振动马达能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_135_yongwangzhiqian">contest2026_135_yongwangzhiqian</a><br><a href="https://github.com/open-vela/contest2026_264_VelaSightsuixingAIzhinengyanjing">contest2026_264_VelaSightsuixingAIzhinengyanjing</a></td>
+    </tr>
+    <tr>
+      <td rowspan="5">乐鑫科技 (Espressif)</td>
+      <td rowspan="3">ESP32-P4</td>
+      <td>ESP32-P4-Function-EV-Board</td>
+      <td>新芯片（大赛前 openvela 没有 ESP32-P4 代码）。openvela 能在板上开机运行；各仓库支持的外设（屏幕、摄像头、触摸、音频、以太网）不尽相同。</td>
+      <td><a href="https://github.com/open-vela/contest2026_031_niudanxianqianchong">contest2026_031_niudanxianqianchong</a><br><a href="https://github.com/open-vela/contest2026_261_PYxuexibiji">contest2026_261_PYxuexibiji</a><br><a href="https://github.com/open-vela/contest2026_284_zhuanqianmaibanzi">contest2026_284_zhuanqianmaibanzi</a><br><a href="https://github.com/open-vela/contest2026_330_neiheyoumuzhe">contest2026_330_neiheyoumuzhe</a><br><a href="https://github.com/open-vela/contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi">contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi</a><br><a href="https://github.com/open-vela/contest2026_359_dengfengzaojidecuipidaxuesheng">contest2026_359_dengfengzaojidecuipidaxuesheng</a><br><a href="https://github.com/open-vela/contest2026_430_zuoyeyushufengzhou">contest2026_430_zuoyeyushufengzhou</a></td>
+    </tr>
+    <tr>
+      <td>ESP32-P4X-C5-Function-EV-Board</td>
+      <td>新芯片。openvela 能在板上开机运行，移植了 MCUboot 引导程序，并修复了芯片和板级代码中的问题。</td>
+      <td><a href="https://github.com/open-vela/contest2026_342_ezdezhandui">contest2026_342_ezdezhandui</a></td>
+    </tr>
+    <tr>
+      <td>Metalio Claw4</td>
+      <td>新芯片。完成板子支持，屏幕、触摸、电量计、GPS、音频、摄像头能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_241_HiOS">contest2026_241_HiOS</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">ESP32-S31</td>
+      <td>ESP32-S31 Function-CoreBoard-1</td>
+      <td rowspan="2">新芯片，openvela 首次支持 ESP32-S31。基于厂商 HAL 编写芯片支持代码，适配两块板及外设驱动。</td>
+      <td rowspan="2"><a href="https://github.com/open-vela/contest2026_497_nitelabu">contest2026_497_nitelabu</a></td>
+    </tr>
+    <tr>
+      <td>ESP32-S31 Korvo-1</td>
+    </tr>
+    <tr>
+      <td>意法半导体 (STMicroelectronics)</td>
+      <td>STM32N647</td>
+      <td>正点原子 ATK-DNN647</td>
+      <td>新芯片。从零编写芯片支持代码，还自己写了芯片里 AI 加速单元（NPU）的驱动。</td>
+      <td><a href="https://github.com/open-vela/contest2026_294_shiqian">contest2026_294_shiqian</a></td>
+    </tr>
+    <tr>
+      <td>晶晨半导体 (Amlogic)</td>
+      <td>A311Y2</td>
+      <td>LogicPi A1</td>
+      <td>新芯片。openvela 能开机进入串口命令行，I2C、GPIO 和屏幕显示能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_349_FedoraVForce">contest2026_349_FedoraVForce</a></td>
+    </tr>
+    <tr>
+      <td>龙芯中科 (Loongson)</td>
+      <td>2K0300</td>
+      <td>2K0300 蜂鸟板</td>
+      <td>新芯片，openvela 首次支持龙芯自主指令集 LoongArch。能开机，串口和以太网能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_479_longxindui">contest2026_479_longxindui</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">匠芯创 (ArtInChip)</td>
+      <td rowspan="2">D13x</td>
+      <td>衡山派 D133EBS</td>
+      <td>新芯片（大赛前 openvela 没有 D13x 代码）。从零编写芯片支持代码，以太网和 LVDS 屏能用，图形应用能跑。</td>
+      <td><a href="https://github.com/open-vela/contest2026_011_ladelamuStudio">contest2026_011_ladelamuStudio</a></td>
+    </tr>
+    <tr>
+      <td>D133CBS Demo88</td>
+      <td>新芯片。导入厂商的芯片代码，并新增这块板的支持。</td>
+      <td><a href="https://github.com/open-vela/contest2026_052_xinfanzhichuang">contest2026_052_xinfanzhichuang</a></td>
+    </tr>
+    <tr>
+      <td>兆易创新 (GigaDevice)</td>
+      <td>GD32F407</td>
+      <td>GD32F470V-START（板载芯片实为 GD32F407VKT6）</td>
+      <td>新芯片型号。补齐 GD32F407 的芯片定义、时钟和 Flash 设置。</td>
+      <td><a href="https://github.com/open-vela/contest2026_443_fengxieke">contest2026_443_fengxieke</a></td>
+    </tr>
+    <tr>
+      <td>进迭时空 (SpacemiT)</td>
+      <td>K1 (RCPU)</td>
+      <td>MUSE Pi Pro</td>
+      <td>新芯片，只做了实时小核。openvela 跑在 RCPU 小核上，大核仍运行 Linux。</td>
+      <td><a href="https://github.com/open-vela/contest2026_360_duiduidui">contest2026_360_duiduidui</a></td>
+    </tr>
+    <tr>
+      <td>思澈科技 (SiFli)</td>
+      <td>SF32LB52</td>
+      <td>自研骑行码表 Helm One</td>
+      <td>已支持芯片上的新板。户外也看得清的屏幕、GNSS 定位、运动和气压传感器、SD 卡能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_048_dijiugexiaxianyue">contest2026_048_dijiugexiaxianyue</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">乐鑫科技 (Espressif)</td>
+      <td rowspan="2">ESP32-S3</td>
+      <td>微雪 ESP32-S3-Touch-LCD-3.5-C</td>
+      <td>已支持芯片上的新板。触摸屏、摄像头和实时时钟能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_043_CircuitForge">contest2026_043_CircuitForge</a></td>
+    </tr>
+    <tr>
+      <td>微雪 ESP32-S3-Touch-AMOLED-2.06</td>
+      <td>已支持芯片上的新板。手表形态的板子：AMOLED 屏、触摸、电源管理、运动传感器和音频能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_034_ISoftStoneSmartFashionPI">contest2026_034_ISoftStoneSmartFashionPI</a></td>
+    </tr>
+    <tr>
+      <td>兆易创新 (GigaDevice)</td>
+      <td>GD32F470</td>
+      <td>自研 GD32F470ZE 板</td>
+      <td>已支持芯片上的新板。串口、SPI、LCD、摄像头（OV2640）和文件系统能用。</td>
+      <td><a href="https://github.com/open-vela/contest2026_459_aimizhineng">contest2026_459_aimizhineng</a></td>
+    </tr>
+  </tbody>
+</table>

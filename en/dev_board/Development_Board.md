@@ -19,32 +19,172 @@
 
 > The chips and boards below were adapted by participants of the 2026 openvela AI Hardware Global Developer Contest, one board per row. "New chip" means openvela did not support the chip before the contest; "new board on a supported chip" means the chip was supported and the team got openvela running on a new board. The code lives in each team's contest repository and has not been merged into the openvela mainline. See each repository's README for build steps.
 
-| Chip Vendor | Chip Platform | Board Model | Adaptation Scope | Code Repositories |
-| ----------- | ------------- | ----------- | ---------------- | ----------------- |
-| Rockchip | RK3576 | KICKPI-K7 | New chip. openvela boots on the board, either as the only OS or alongside Linux on some of the cores. One port adds USB host support. | [contest2026_062_PharosTech](https://github.com/open-vela/contest2026_062_PharosTech)<br>[contest2026_290_dairoot](https://github.com/open-vela/contest2026_290_dairoot)<br>[contest2026_423_nanshannan](https://github.com/open-vela/contest2026_423_nanshannan)<br>[contest2026_483_yuanxinshixisheng](https://github.com/open-vela/contest2026_483_yuanxinshixisheng) |
-| Rockchip | RK3506 | HD-RK3506-EVM | New chip. Chip support written from scratch; openvela boots on the board. | [contest2026_309_MingchengNetworkStudio](https://github.com/open-vela/contest2026_309_MingchengNetworkStudio) |
-| Rockchip | RK3506 | Luckfox Lyra Zero W | New chip. openvela boots to the command line (NSH). | [contest2026_274_Dogking](https://github.com/open-vela/contest2026_274_Dogking) |
-| Rockchip | RV1103 | Luckfox Pico Mini | New chip. openvela boots to the command line (NSH). | [contest2026_274_Dogking](https://github.com/open-vela/contest2026_274_Dogking) |
-| Rockchip | RK3588 | RK3588 EVB7 V11 | New chip. openvela runs on the main cores and on the small Cortex-M0 coprocessor, alongside Linux. | [contest2026_160_xiangyonghusuoxiangdui](https://github.com/open-vela/contest2026_160_xiangyonghusuoxiangdui) |
-| Allwinner | A733 | Radxa Cubie A7Z | New chip. openvela boots to the command line with all 8 cores and 4 GiB RAM in use. | [contest2026_274_Dogking](https://github.com/open-vela/contest2026_274_Dogking) |
-| Beken | BK7258 | BK7258 DevKit | New chip. Chip and board support written from scratch; openvela boots, and Wi-Fi networking works. | [contest2026_098_zhanshangxingguang](https://github.com/open-vela/contest2026_098_zhanshangxingguang)<br>[contest2026_272_tokenwujixian](https://github.com/open-vela/contest2026_272_tokenwujixian) |
-| Beken | BK7258 | Tuya T5-Board | New chip. openvela runs on all three cores of the chip, with over-the-air (OTA) updates. | [contest2026_135_yongwangzhiqian](https://github.com/open-vela/contest2026_135_yongwangzhiqian) |
-| Beken | BK7258 | Tuya T5AI-Core | New chip. Minimal-system board using the same three-core port as the row above. | [contest2026_135_yongwangzhiqian](https://github.com/open-vela/contest2026_135_yongwangzhiqian) |
-| Beken | BK7258 | AIDK AI Toy (AIToyBoard) | New chip. Same three-core port, used as the board of an AI companion product. | [contest2026_135_yongwangzhiqian](https://github.com/open-vela/contest2026_135_yongwangzhiqian) |
-| Beken | BK7258 | Agora AI Device EK R1 | New chip. openvela boots on the main cores; camera, round OLED displays and vibration motor work. | [contest2026_264_VelaSightsuixingAIzhinengyanjing](https://github.com/open-vela/contest2026_264_VelaSightsuixingAIzhinengyanjing) |
-| Espressif | ESP32-P4 | ESP32-P4-Function-EV-Board | New chip (no ESP32-P4 code in openvela before the contest). openvela boots on the board; supported peripherals (display, camera, touch, audio, Ethernet) differ by repository. | [contest2026_031_niudanxianqianchong](https://github.com/open-vela/contest2026_031_niudanxianqianchong)<br>[contest2026_261_PYxuexibiji](https://github.com/open-vela/contest2026_261_PYxuexibiji)<br>[contest2026_284_zhuanqianmaibanzi](https://github.com/open-vela/contest2026_284_zhuanqianmaibanzi)<br>[contest2026_330_neiheyoumuzhe](https://github.com/open-vela/contest2026_330_neiheyoumuzhe)<br>[contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi](https://github.com/open-vela/contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi)<br>[contest2026_359_dengfengzaojidecuipidaxuesheng](https://github.com/open-vela/contest2026_359_dengfengzaojidecuipidaxuesheng)<br>[contest2026_430_zuoyeyushufengzhou](https://github.com/open-vela/contest2026_430_zuoyeyushufengzhou) |
-| Espressif | ESP32-P4 | ESP32-P4X-C5-Function-EV-Board | New chip. openvela boots on the board, with MCUboot boot loader and bug fixes in chip and board code. | [contest2026_342_ezdezhandui](https://github.com/open-vela/contest2026_342_ezdezhandui) |
-| Espressif | ESP32-P4 | Metalio Claw4 | New chip. Board support for display, touch, battery gauge, GPS, audio and camera. | [contest2026_241_HiOS](https://github.com/open-vela/contest2026_241_HiOS) |
-| Espressif | ESP32-S31 | ESP32-S31 Function-CoreBoard-1 | New chip, first openvela support for ESP32-S31. Chip support built on the vendor HAL, with peripheral drivers. | [contest2026_497_nitelabu](https://github.com/open-vela/contest2026_497_nitelabu) |
-| Espressif | ESP32-S31 | ESP32-S31 Korvo-1 | New chip. Second board of the same ESP32-S31 port. | [contest2026_497_nitelabu](https://github.com/open-vela/contest2026_497_nitelabu) |
-| STMicroelectronics | STM32N647 | ATK-DNN647 | New chip. Chip support written from scratch, including a driver for the on-chip AI accelerator (NPU). | [contest2026_294_shiqian](https://github.com/open-vela/contest2026_294_shiqian) |
-| Amlogic | A311Y2 | LogicPi A1 | New chip. openvela boots to the serial console; I2C, GPIO and display work. | [contest2026_349_FedoraVForce](https://github.com/open-vela/contest2026_349_FedoraVForce) |
-| Loongson | 2K0300 | 2K0300 Hummingbird board | New chip and first openvela support for the LoongArch instruction set. Boot, serial and Ethernet work. | [contest2026_479_longxindui](https://github.com/open-vela/contest2026_479_longxindui) |
-| ArtInChip | D13x | D133EBS | New chip (no D13x code in openvela before the contest). Chip support written from scratch; Ethernet and LVDS display work, and a graphical app runs. | [contest2026_011_ladelamuStudio](https://github.com/open-vela/contest2026_011_ladelamuStudio) |
-| ArtInChip | D13x | D133CBS Demo88 | New chip. Vendor chip code imported and board support added. | [contest2026_052_xinfanzhichuang](https://github.com/open-vela/contest2026_052_xinfanzhichuang) |
-| GigaDevice | GD32F407 | GD32F470V-START (GD32F407VKT6 on board) | New chip variant. Added the missing GD32F407 chip definitions, clock and flash settings. | [contest2026_443_fengxieke](https://github.com/open-vela/contest2026_443_fengxieke) |
-| SpacemiT | K1 (RCPU) | MUSE Pi Pro | New chip, small real-time core only. openvela runs on the RCPU core; the main cores still run Linux. | [contest2026_360_duiduidui](https://github.com/open-vela/contest2026_360_duiduidui) |
-| SiFli | SF32LB52 | Helm One cycling computer (self-designed) | New board on a supported chip. Outdoor-readable display, GNSS, motion and pressure sensors, and SD card work. | [contest2026_048_dijiugexiaxianyue](https://github.com/open-vela/contest2026_048_dijiugexiaxianyue) |
-| Espressif | ESP32-S3 | Waveshare ESP32-S3-Touch-LCD-3.5-C | New board on a supported chip. Touch screen, camera and real-time clock work. | [contest2026_043_CircuitForge](https://github.com/open-vela/contest2026_043_CircuitForge) |
-| Espressif | ESP32-S3 | ESP32-S3 Touch AMOLED board | New board on a supported chip. Round AMOLED display, touch, power management, motion sensor and audio work. | [contest2026_034_ISoftStoneSmartFashionPI](https://github.com/open-vela/contest2026_034_ISoftStoneSmartFashionPI) |
-| GigaDevice | GD32F470 | GD32F470ZE board (self-designed) | New board on a supported chip. Serial, SPI, LCD, camera (OV2640) and file system work. | [contest2026_459_aimizhineng](https://github.com/open-vela/contest2026_459_aimizhineng) |
+<table>
+  <thead>
+    <tr>
+      <th>Chip Vendor</th>
+      <th>Chip Platform</th>
+      <th>Board Model</th>
+      <th>Adaptation Scope</th>
+      <th>Code Repositories</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="5">Rockchip</td>
+      <td>RK3576</td>
+      <td>KICKPI-K7</td>
+      <td>New chip. openvela boots on the board, either as the only OS or alongside Linux on some of the cores. One port adds USB host support.</td>
+      <td><a href="https://github.com/open-vela/contest2026_062_PharosTech">contest2026_062_PharosTech</a><br><a href="https://github.com/open-vela/contest2026_290_dairoot">contest2026_290_dairoot</a><br><a href="https://github.com/open-vela/contest2026_423_nanshannan">contest2026_423_nanshannan</a><br><a href="https://github.com/open-vela/contest2026_483_yuanxinshixisheng">contest2026_483_yuanxinshixisheng</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">RK3506</td>
+      <td>HD-RK3506-EVM</td>
+      <td>New chip. Chip support written from scratch; openvela boots on the board.</td>
+      <td><a href="https://github.com/open-vela/contest2026_309_MingchengNetworkStudio">contest2026_309_MingchengNetworkStudio</a></td>
+    </tr>
+    <tr>
+      <td>Luckfox Lyra Zero W</td>
+      <td>New chip. openvela boots to the command line (NSH).</td>
+      <td><a href="https://github.com/open-vela/contest2026_274_Dogking">contest2026_274_Dogking</a></td>
+    </tr>
+    <tr>
+      <td>RV1103</td>
+      <td>Luckfox Pico Mini</td>
+      <td>New chip. openvela boots to the command line (NSH).</td>
+      <td><a href="https://github.com/open-vela/contest2026_274_Dogking">contest2026_274_Dogking</a></td>
+    </tr>
+    <tr>
+      <td>RK3588</td>
+      <td>RK3588 EVB7 V11</td>
+      <td>New chip. openvela runs on the main cores and on the small Cortex-M0 coprocessor, alongside Linux.</td>
+      <td><a href="https://github.com/open-vela/contest2026_160_xiangyonghusuoxiangdui">contest2026_160_xiangyonghusuoxiangdui</a></td>
+    </tr>
+    <tr>
+      <td>Allwinner</td>
+      <td>A733</td>
+      <td>Radxa Cubie A7Z</td>
+      <td>New chip. openvela boots to the command line with all 8 cores and 4 GiB RAM in use.</td>
+      <td><a href="https://github.com/open-vela/contest2026_274_Dogking">contest2026_274_Dogking</a></td>
+    </tr>
+    <tr>
+      <td rowspan="4">Beken</td>
+      <td rowspan="4">BK7258</td>
+      <td>BK7258 DevKit</td>
+      <td>New chip. Chip and board support written from scratch; openvela boots, and Wi-Fi networking works.</td>
+      <td><a href="https://github.com/open-vela/contest2026_098_zhanshangxingguang">contest2026_098_zhanshangxingguang</a><br><a href="https://github.com/open-vela/contest2026_272_tokenwujixian">contest2026_272_tokenwujixian</a></td>
+    </tr>
+    <tr>
+      <td>Tuya T5-Board</td>
+      <td rowspan="2">New chip. openvela runs on all three cores of the chip, with over-the-air (OTA) updates; one port shared by three boards.</td>
+      <td rowspan="2"><a href="https://github.com/open-vela/contest2026_135_yongwangzhiqian">contest2026_135_yongwangzhiqian</a></td>
+    </tr>
+    <tr>
+      <td>Tuya T5AI-Core</td>
+    </tr>
+    <tr>
+      <td>AIDK AI Toy board (Agora conversational AI kit R1)</td>
+      <td>New chip. Two ports: the three-core port above, used as the board of an AI companion product; and a port that boots openvela on the main cores with camera, dual round displays and vibration motor working.</td>
+      <td><a href="https://github.com/open-vela/contest2026_135_yongwangzhiqian">contest2026_135_yongwangzhiqian</a><br><a href="https://github.com/open-vela/contest2026_264_VelaSightsuixingAIzhinengyanjing">contest2026_264_VelaSightsuixingAIzhinengyanjing</a></td>
+    </tr>
+    <tr>
+      <td rowspan="5">Espressif</td>
+      <td rowspan="3">ESP32-P4</td>
+      <td>ESP32-P4-Function-EV-Board</td>
+      <td>New chip (no ESP32-P4 code in openvela before the contest). openvela boots on the board; supported peripherals (display, camera, touch, audio, Ethernet) differ by repository.</td>
+      <td><a href="https://github.com/open-vela/contest2026_031_niudanxianqianchong">contest2026_031_niudanxianqianchong</a><br><a href="https://github.com/open-vela/contest2026_261_PYxuexibiji">contest2026_261_PYxuexibiji</a><br><a href="https://github.com/open-vela/contest2026_284_zhuanqianmaibanzi">contest2026_284_zhuanqianmaibanzi</a><br><a href="https://github.com/open-vela/contest2026_330_neiheyoumuzhe">contest2026_330_neiheyoumuzhe</a><br><a href="https://github.com/open-vela/contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi">contest2026_345_daxueshiyoushigeiyincangsinianwoquehunranbuzhi</a><br><a href="https://github.com/open-vela/contest2026_359_dengfengzaojidecuipidaxuesheng">contest2026_359_dengfengzaojidecuipidaxuesheng</a><br><a href="https://github.com/open-vela/contest2026_430_zuoyeyushufengzhou">contest2026_430_zuoyeyushufengzhou</a></td>
+    </tr>
+    <tr>
+      <td>ESP32-P4X-C5-Function-EV-Board</td>
+      <td>New chip. openvela boots on the board, with MCUboot boot loader and bug fixes in chip and board code.</td>
+      <td><a href="https://github.com/open-vela/contest2026_342_ezdezhandui">contest2026_342_ezdezhandui</a></td>
+    </tr>
+    <tr>
+      <td>Metalio Claw4</td>
+      <td>New chip. Board support for display, touch, battery gauge, GPS, audio and camera.</td>
+      <td><a href="https://github.com/open-vela/contest2026_241_HiOS">contest2026_241_HiOS</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">ESP32-S31</td>
+      <td>ESP32-S31 Function-CoreBoard-1</td>
+      <td rowspan="2">New chip, first openvela support for ESP32-S31. Chip support built on the vendor HAL, two boards and peripheral drivers.</td>
+      <td rowspan="2"><a href="https://github.com/open-vela/contest2026_497_nitelabu">contest2026_497_nitelabu</a></td>
+    </tr>
+    <tr>
+      <td>ESP32-S31 Korvo-1</td>
+    </tr>
+    <tr>
+      <td>STMicroelectronics</td>
+      <td>STM32N647</td>
+      <td>ATK-DNN647</td>
+      <td>New chip. Chip support written from scratch, including a driver for the on-chip AI accelerator (NPU).</td>
+      <td><a href="https://github.com/open-vela/contest2026_294_shiqian">contest2026_294_shiqian</a></td>
+    </tr>
+    <tr>
+      <td>Amlogic</td>
+      <td>A311Y2</td>
+      <td>LogicPi A1</td>
+      <td>New chip. openvela boots to the serial console; I2C, GPIO and display work.</td>
+      <td><a href="https://github.com/open-vela/contest2026_349_FedoraVForce">contest2026_349_FedoraVForce</a></td>
+    </tr>
+    <tr>
+      <td>Loongson</td>
+      <td>2K0300</td>
+      <td>2K0300 Hummingbird board</td>
+      <td>New chip and first openvela support for the LoongArch instruction set. Boot, serial and Ethernet work.</td>
+      <td><a href="https://github.com/open-vela/contest2026_479_longxindui">contest2026_479_longxindui</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">ArtInChip</td>
+      <td rowspan="2">D13x</td>
+      <td>D133EBS</td>
+      <td>New chip (no D13x code in openvela before the contest). Chip support written from scratch; Ethernet and LVDS display work, and a graphical app runs.</td>
+      <td><a href="https://github.com/open-vela/contest2026_011_ladelamuStudio">contest2026_011_ladelamuStudio</a></td>
+    </tr>
+    <tr>
+      <td>D133CBS Demo88</td>
+      <td>New chip. Vendor chip code imported and board support added.</td>
+      <td><a href="https://github.com/open-vela/contest2026_052_xinfanzhichuang">contest2026_052_xinfanzhichuang</a></td>
+    </tr>
+    <tr>
+      <td>GigaDevice</td>
+      <td>GD32F407</td>
+      <td>GD32F470V-START (GD32F407VKT6 on board)</td>
+      <td>New chip variant. Added the missing GD32F407 chip definitions, clock and flash settings.</td>
+      <td><a href="https://github.com/open-vela/contest2026_443_fengxieke">contest2026_443_fengxieke</a></td>
+    </tr>
+    <tr>
+      <td>SpacemiT</td>
+      <td>K1 (RCPU)</td>
+      <td>MUSE Pi Pro</td>
+      <td>New chip, small real-time core only. openvela runs on the RCPU core; the main cores still run Linux.</td>
+      <td><a href="https://github.com/open-vela/contest2026_360_duiduidui">contest2026_360_duiduidui</a></td>
+    </tr>
+    <tr>
+      <td>SiFli</td>
+      <td>SF32LB52</td>
+      <td>Helm One cycling computer (self-designed)</td>
+      <td>New board on a supported chip. Outdoor-readable display, GNSS, motion and pressure sensors, and SD card work.</td>
+      <td><a href="https://github.com/open-vela/contest2026_048_dijiugexiaxianyue">contest2026_048_dijiugexiaxianyue</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2">Espressif</td>
+      <td rowspan="2">ESP32-S3</td>
+      <td>Waveshare ESP32-S3-Touch-LCD-3.5-C</td>
+      <td>New board on a supported chip. Touch screen, camera and real-time clock work.</td>
+      <td><a href="https://github.com/open-vela/contest2026_043_CircuitForge">contest2026_043_CircuitForge</a></td>
+    </tr>
+    <tr>
+      <td>Waveshare ESP32-S3-Touch-AMOLED-2.06</td>
+      <td>New board on a supported chip. Watch-style board: AMOLED display, touch, power management, motion sensor and audio work.</td>
+      <td><a href="https://github.com/open-vela/contest2026_034_ISoftStoneSmartFashionPI">contest2026_034_ISoftStoneSmartFashionPI</a></td>
+    </tr>
+    <tr>
+      <td>GigaDevice</td>
+      <td>GD32F470</td>
+      <td>GD32F470ZE board (self-designed)</td>
+      <td>New board on a supported chip. Serial, SPI, LCD, camera (OV2640) and file system work.</td>
+      <td><a href="https://github.com/open-vela/contest2026_459_aimizhineng">contest2026_459_aimizhineng</a></td>
+    </tr>
+  </tbody>
+</table>
